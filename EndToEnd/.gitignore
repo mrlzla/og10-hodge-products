@@ -1,0 +1,13 @@
+vendor/
+.lake/
+__pycache__/
+*.pyc
+build.log
+*.tmp
+
+graph.missing
+
+/OAI
+/OG10
+/ThreeSquaresLib
+/OG10.lean

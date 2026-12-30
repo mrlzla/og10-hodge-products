@@ -1,0 +1,156 @@
+{
+  "HodgeConjecture.Statement": {
+    "external_roots": [
+      "Mathlib"
+    ],
+    "local_modules": 256,
+    "unresolved_local": 0
+  },
+  "OAI.AlgebraicGeometry.ComplexMultiplication.Reference.ComponentComparison": {
+    "external_roots": [
+      "Lean",
+      "Mathlib"
+    ],
+    "local_modules": 1666,
+    "unresolved_local": 0
+  },
+  "OAI.AlgebraicGeometry.ComplexMultiplication.Reference.CycleClassMap": {
+    "external_roots": [
+      "Mathlib"
+    ],
+    "local_modules": 256,
+    "unresolved_local": 0
+  },
+  "OAI.AlgebraicGeometry.ComplexMultiplication.Reference.EvenHodgeClasses": {
+    "external_roots": [
+      "Lean",
+      "Mathlib"
+    ],
+    "local_modules": 1446,
+    "unresolved_local": 0
+  },
+  "OAI.AlgebraicGeometry.ComplexMultiplication.Reference.IntrinsicCycleSpan": {
+    "external_roots": [
+      "Lean",
+      "Mathlib"
+    ],
+    "local_modules": 1590,
+    "unresolved_local": 0
+  },
+  "OAI.AlgebraicGeometry.CycleClass.Thom.Exterior": {
+    "external_roots": [
+      "Lean",
+      "Mathlib"
+    ],
+    "local_modules": 1299,
+    "unresolved_local": 0
+  },
+  "OAI.AlgebraicGeometry.CycleClass.Thom.GeometricTrace": {
+    "external_roots": [
+      "Lean",
+      "Mathlib"
+    ],
+    "local_modules": 1213,
+    "unresolved_local": 0
+  },
+  "OAI.AlgebraicGeometry.CycleClass.Thom.Intersection.Core": {
+    "external_roots": [
+      "Lean",
+      "Mathlib"
+    ],
+    "local_modules": 2137,
+    "unresolved_local": 0
+  },
+  "OAI.AlgebraicGeometry.DivisorClass.Chern.Lefschetz": {
+    "external_roots": [
+      "Lean",
+      "Mathlib"
+    ],
+    "local_modules": 2571,
+    "unresolved_local": 0
+  },
+  "OAI.AlgebraicGeometry.Divisors.LineBundles.Graph.ChowNaturality": {
+    "external_roots": [
+      "Lean",
+      "Mathlib"
+    ],
+    "local_modules": 3010,
+    "unresolved_local": 0
+  },
+  "OAI.AlgebraicGeometry.HilbertScheme.Presentations.ArbitraryClassification": {
+    "external_roots": [
+      "Mathlib"
+    ],
+    "local_modules": 1129,
+    "unresolved_local": 0
+  },
+  "OAI.AlgebraicGeometry.HodgeConjecture.DegreeTwo.Algebraicity": {
+    "external_roots": [
+      "Lean",
+      "Mathlib"
+    ],
+    "local_modules": 2866,
+    "unresolved_local": 0
+  },
+  "OAI.AlgebraicGeometry.HodgeConjecture.DegreeTwo.Chern": {
+    "external_roots": [
+      "Lean",
+      "Mathlib"
+    ],
+    "local_modules": 1121,
+    "unresolved_local": 0
+  },
+  "OAI.AlgebraicGeometry.HodgeConjecture.MainSubmission": {
+    "external_roots": [
+      "Lean",
+      "Mathlib"
+    ],
+    "local_modules": 33169,
+    "unresolved_local": 0
+  },
+  "OAI.AlgebraicGeometry.IntersectionTheory.ProjectionFormula.Chow": {
+    "external_roots": [
+      "Lean",
+      "Mathlib"
+    ],
+    "local_modules": 1178,
+    "unresolved_local": 0
+  },
+  "OAI.AlgebraicGeometry.IntersectionTheory.ProjectionFormula.ChowPushforwardComposition": {
+    "external_roots": [
+      "Mathlib"
+    ],
+    "local_modules": 176,
+    "unresolved_local": 0
+  },
+  "OAI.AlgebraicTopology.Kunneth.Add": {
+    "external_roots": [
+      "Lean",
+      "Mathlib"
+    ],
+    "local_modules": 684,
+    "unresolved_local": 0
+  },
+  "OAI.AlgebraicTopology.Kunneth.CupPullbackSingular": {
+    "external_roots": [
+      "Mathlib"
+    ],
+    "local_modules": 13,
+    "unresolved_local": 0
+  },
+  "OAI.Analysis.HodgeTheory.Decomposition.Constructions": {
+    "external_roots": [
+      "Lean",
+      "Mathlib"
+    ],
+    "local_modules": 766,
+    "unresolved_local": 0
+  },
+  "OAI.LinearAlgebra.CliffordAlgebra.KugaSatake": {
+    "external_roots": [
+      "Mathlib"
+    ],
+    "local_modules": 1,
+    "unresolved_local": 0
+  }
+}
