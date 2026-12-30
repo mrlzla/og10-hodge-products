@@ -1,0 +1,5 @@
+Deepest stratum: forced square 648/29 has 29-valuation -1
+LLV dimensions 139230 37674 sum 176904
+r 15 max OG10 alone 7 max cubics alone 14 one OG10 + cubics 12
+r 11 max OG10 alone 5 max cubics alone 10 one OG10 + cubics 8
+r 7 max OG10 alone 3 max cubics alone 6 one OG10 + cubics 4

@@ -1,0 +1,13 @@
+.lake/
+build/
+*.aux
+*.out
+*.log
+!axioms.log
+*.synctex.gz
+*.toc
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.hexagon

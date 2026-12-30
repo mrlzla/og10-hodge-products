@@ -1,0 +1,16 @@
+conic genus 5 fixed points 4, quotient genus 1, form multiplier 3
+12 independent square -4 wall classes. sigma^2 = -6, projection^2 = 18, perpendicular^2 = -24
+orbit Gram [[-6, 30, 30], [30, -6, 30], [30, 30, -6]]
+equivariant transvections and rational line split passed
+invariant rank 12, length 7. Hyperplane length <=8, Mukai complement rank 13
+PASS
+Corrected Mukai orthogonal complement passed
+Two E6 blocks: exact h^2=12k for k=1..600, including 36m for m=1..200
+Hilbert reciprocity checked on 400 signed pairs. All 150 sampled hyperplanes passed.
+T = [1, -1, 1, -1, -2, -6, -2, -6, -2, -6] det 1728 OG10 bad [] r88 bad []
+T = [1, -1, 1, -1, -1, -1, -1, -2, -5, -10] det 100 OG10 bad [] r88 bad [5]
+T = [1, -1, 1, -1, -1, -1, -1, -1, -5, -15] det 75 OG10 bad [3, 5] r88 bad []
+T = [1, -1, 1, -1, -1, -1, -1, -3, -7, -7] det 147 OG10 bad [2, 7] r88 bad [7]
+Explicit obstructed rank-ten space embeds into W.
+Rank-eleven negative and positive controls passed.
+PASS

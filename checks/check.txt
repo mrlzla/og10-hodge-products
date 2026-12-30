@@ -1,0 +1,6 @@
+conic genus 5 fixed points 4, quotient genus 1, form multiplier 3
+12 independent square -4 wall classes. sigma^2 = -6, projection^2 = 18, perpendicular^2 = -24
+orbit Gram [[-6, 30, 30], [30, -6, 30], [30, 30, -6]]
+equivariant transvections and rational line split passed
+invariant rank 12, length 7. Hyperplane length <=8, Mukai complement rank 13
+PASS

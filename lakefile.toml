@@ -1,0 +1,17 @@
+name = "og10_hodge_products"
+version = "0.1.0"
+defaultTargets = ["OG10"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.0-rc2"
+
+[[lean_lib]]
+name = "OG10"
+
+[[lean_lib]]
+name = "ThreeSquaresLib"

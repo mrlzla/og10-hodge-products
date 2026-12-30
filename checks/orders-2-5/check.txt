@@ -1,0 +1,7 @@
+order 2 orbit and form factor 2 restriction multiplier 2
+order 5 orbit and form factor 5 restriction multiplier 5
+involution: 8 independent wall directions; E8 basis determinant 1
+U(2) split, parity obstruction, rank-nine complement determinant 256*(3k-2) checked at k=1 and 100 scaled choices
+order five: I5 wall Gram [[-4, 1, 1, 1], [1, -4, 1, 1], [1, 1, -4, 1], [1, 1, 1, -4]] determinant 125 four blocks give rank 16
+order five: 100 scaled choices, length bound <=5
+PASS

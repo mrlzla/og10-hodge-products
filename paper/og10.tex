@@ -1,0 +1,428 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{182F4A}
+\definecolor{teal}{HTML}{006862}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={Uladzislau Artsemyeu},pdftitle={Hodge similarities from singular O'Grady tenfolds and the Hodge conjecture for mixed products}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Hodge similarities and mixed products}
+\fancyhead[R]{\small\color{ink}O'Grady tenfolds}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\R}{\mathbf R}
+\newcommand{\C}{\mathbf C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\U}{\mathbb U}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+{\small\bfseries\color{teal}ALGEBRAIC GEOMETRY \quad / \quad 14C25, 14C30, 14J28, 14J42\par}
+\medskip
+{\LARGE\bfseries\color{ink}Hodge similarities from singular O'Grady tenfolds and the Hodge conjecture for mixed products\par}
+\medskip
+{\large Uladzislau Artsemyeu}\quad{\small Independent researcher, contributor\par}
+{\small \href{https://orcid.org/0009-0003-4520-2669}{ORCID 0009-0003-4520-2669}\quad $\cdot$\quad December 2026\par}
+\medskip
+\begin{abstract}
+We construct algebraic correspondences realizing rational Hodge similarities of multipliers $2$, $3$ and $5$ between projective K3 surfaces on specified quadratic loci. The largest transcendental ranks in these loci are $15$, $11$ and $7$, respectively. A relative Picard construction gives a fixed surface on a singular model of an O'Grady tenfold. We deform the surface and obtain a second moduli presentation by imposing a single invariant period equation using a noninvariant exceptional class. For the involution we exhibit a split scaled hyperbolic plane and use a twisted K3 surface. For pairs with rational scalar Hodge endomorphisms we deduce the rational Hodge conjecture in every degree for products with $a$ associated classical O'Grady tenfolds and $b$ associated K3 surfaces or cubic fourfolds when $2a+b$ is smaller than the common transcendental rank. The argument uses Marquand's results on small contractions and equivariant deformations. Selected arithmetic and linear arguments are verified in Lean.
+\end{abstract}
+
+\section{Statements and strategy}
+All varieties are complex. Cohomology and correspondences have rational coefficients unless an integral lattice is specified. We use $T(S)=\NS(S)_\Q^\perp\subset H^2(S,\Q)$ for a projective K3 surface, and the same notation with the Beauville--Bogomolov form on a projective irreducible holomorphic symplectic manifold. A similarity $L$ is a Hodge isomorphism with $(Lx,Ly)=p(x,y)$. Algebraicity means realization on this subspace by a cycle. On a K3 surface the projector to $T$ is algebraic, by subtracting the point projectors and the inverse intersection matrix of a divisor basis from the diagonal.
+
+Write $\U$ for the hyperbolic plane and $D=A_2(-1)$. Write $M(c)$ for a form scaled by $c$, and take root lattices positive before the indicated scaling. For positive integers $d\equiv1\bmod 3$ and arbitrary positive integers $m$, define the following rational spaces.
+\begin{align*}
+ V_2(d)&=\U^2\oplus E_8(-2)\oplus D\oplus\langle-3d\rangle,\\
+ V_3(m)&=\U^2\oplus D^3\oplus\langle-m\rangle,\\
+ V_5(d)&=\U^2\oplus D\oplus\langle-3d\rangle .
+\end{align*}
+An embedding of forms in this paper need only be rational unless explicitly called integral.
+
+\begin{theorem}\label{main}
+Let $S_1,S_2$ be projective K3 surfaces. Suppose $L:T(S_1)\to T(S_2)$ is a rational Hodge similarity with multiplier $p\in\{2,3,5\}$. If $T(S_1)$ embeds isometrically in a space $V_p$ from the list, then $L$ is induced by a class in $\CH^2(S_1\times S_2)_\Q$. The conclusion also holds for multiplier $p$ times a nonzero rational square.
+\end{theorem}
+
+For $p=3$ the condition is equivalently an embedding into $\U^3\oplus D^3$: a subspace of signature $(2,r-2)$ has a positive rational line in its perpendicular, and the square class of its norm has a positive integral representative. Witt extension then gives the equivalence. The hypothesis on the form is material in all three cases.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrl@{}}
+\toprule
+$p$&Invariant rank&Maximum $r$&$\rho(S_1)$ at maximum&Period dimension&Source\\
+\midrule
+2&16&15&7&13&twisted\\
+3&12&11&11&9&ordinary\\
+5&8&7&15&5&ordinary\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}\label{products}
+Suppose two projective K3 surfaces have transcendental rank $r\ge5$, Hodge endomorphism algebra $\Q$ on their transcendental spaces, and an algebraic Hodge similarity between these spaces. Form a product with repetitions, choosing the side separately for each factor. Take $a$ classical OG10 resolutions of sheaf moduli on the two surfaces (one may always take vector $(2,0,-2)$ and a generic polarization), and $b$ factors that are K3 surfaces or smooth cubic fourfolds. The latter factors must have transcendental part Hodge isometric to that of their chosen side, with the negative intersection form on $H^4_{\rm tr}(C)(1)$ for a cubic $C$. Here $H^4_{\rm tr}$ is perpendicular to rational Hodge classes. Then the rational Hodge conjecture holds in every codimension on the product if
+\[
+                               2a+b<r .
+\]
+\end{theorem}
+
+In the statement, classical resolutions use an untwisted Mukai vector twice a primitive vector of square two, in the sheaf-moduli setting of \cite{FFZ}. Theorem~\ref{products} applies in particular to the very general paired periods of Theorem~\ref{main}. It gives totals of up to seven, five and three tenfolds respectively when $b=0$, or fourteen, ten and six K3 or cubic factors when $a=0$. We make no assertion of failure outside this range.
+
+\subsection*{Related work and dependencies}
+Buskin's theorem \cite{Bus} realizes rational Hodge isometries of K3 surfaces. A similarity with nonsquare multiplier needs a further input. Varesco \cite{Var} studies such maps and their relation to Kuga--Satake correspondences. For related constructions by quotients and by fixed surfaces in Hilbert schemes see the research manuscripts \cite{R87,R88}. The latter approach uses the invariant part of a rank-23 lattice. Here we use the rank-24 OG10 lattice, a singular contraction and a second moduli interpretation. For the order-two fixed-locus geometry see also \cite{BO,Mar}. We do not use a count of fixed surfaces to deduce a degree or a multiplier.
+
+Our proof relies on Theorems 4.7 and 5.1 and Corollary 5.2 of Marquand's December 2026 preprint \cite{Mar}. We specify below the orbit loci retained by the contraction. We use the moduli criterion of \cite{FGG} in the sufficient direction and check the cohomological correspondence, including descent in the twisted case. The product argument uses the motive theorem of \cite{FFZ}, the representation calculation of \cite{GKLR}, and the deepest-stratum calculation in Zheng's preprint \cite{Zheng}. We include the latter numerical argument for clarity.
+
+The order of the proof matters. An action on a relative Picard open first gives a surface with a computable restriction of two-forms. Deforming through a singular space keeps all invariant period directions available. A marked integral isometry then places a suitable period hyperplane inside that local family. We move the desired rational subspace inside the hyperplane only after this integral step. No passage to a limit of cycles at a dense sequence of special fibers is used.
+
+\section{Three invariant pencils}\label{pencils}
+Let $S$ be a smooth double plane with branch sextic and $H$ its line class. Use weighted coordinates $[X:Y:Z:w]$ of weights $(1,1,1,3)$. Set
+\[
+     v=(0,2H,2)=2w_0,\qquad w_0=(0,H,1),\qquad (w_0,w_0)=2 .
+\]
+For a $v$-generic polarization sufficiently near $H$, let $X_0$ be the OG10 resolution of the moduli of semistable sheaves with this vector \cite{PR}. We use the open of stable sheaves common to the finitely many chambers in the orbit of the chosen polarization. Transport by the automorphism $s$ of $S$ acts on this open. The letter $X$ in a plane equation denotes a coordinate.
+
+\subsection{The involution}
+Take $w^2=X^6+Y^6+Z^6$ and let $s$ negate $X,Y$. The action preserves the two-form on $Z=1$. The inverse image of
+$Z(\lambda X+\mu Y)=0$ consists for general parameters of two smooth genus-two curves $A,B_t$ meeting transversally at two points exchanged by $s$. Here $A$ lies over $Z=0$. The involution on $A$ is hyperelliptic by weighted rescaling. On $B_t$ just the two points over the center are fixed, so the quotient has genus one. Choose a fixed branch point $P$ on $A$ and one fixed point $Q$ over the center. For $x$ on the moving component put
+\[
+ \psi_2(x)=\OO_{A\cup B_{t(x)}}(3P+Q+x+sx).
+\]
+Work away from the nodes, the base points of the moving lines, collisions of the indicated orbits and the parameters where $P$ is a node. The line bundle has multidegree $(3,3)$ and Euler characteristic two. A subsheaf supported on one component has Euler characteristic at most $3+1-2-2=0$, because it must vanish at both nodes. A proper full-multirank subsheaf has a nonzero zero-dimensional quotient. Purity and these inequalities give stability for every polarization.
+
+\subsection{Order three}
+Use the same double plane, with $s$ multiplying $X,Y$ by $\zeta,\zeta^{-1}$ for a primitive cube root $\zeta$. The fixed points are the six lifts of coordinate points. On $Z=1$ the action is symplectic. The pencil $XY=tZ^2$ is parametrized by
+$(X,Y,Z)=(a^2,t b^2,ab)$. Its branch polynomial is
+$a^{12}+a^6 b^6+t^6 b^{12}$, separable for $t\ne0$, $4t^6\ne1$. A general inverse image $C_t$ is a smooth genus-five curve with four fixed points. Riemann--Hurwitz gives quotient genus one. Fix a common fixed point $P$ on the pencil and put
+\[
+ \psi_3(x)=\OO_{C_{t(x)}}(x+sx+s^2x+3P).
+\]
+
+\subsection{Order five}
+Take
+\[
+ w^2=X^5Z+Y^5Z+X^3Y^3+Z^6
+\]
+with the same diagonal action using a primitive fifth root. At infinity the branch points are smooth by the $Z$ derivative. In the affine chart a singular point cannot have a zero coordinate. Multiplying the partial derivatives by the coordinates gives $X^5=Y^5=-3(XY)^3/5$. Together with the equation this forces $(XY)^3=5$ and $X^5=Y^5=-3$, inconsistent since $5^5\ne9^3$. The form is invariant. The two fixed branch points at infinity and the two lifts of the center exhaust the fixed points. On the preceding conic parametrization the branch equation is
+\[
+             ab\big(a^{10}+(t^3+1)a^5 b^5+t^5 b^{10}\big)=0 .
+\]
+The two endpoints are simple and the quadratic discriminant at $t=2$ is $-47$. The general genus-five curve contains just the two fixed endpoints and again has elliptic quotient. For one of these points $P$ use
+\[
+ \psi_5(x)=\OO_{C_{t(x)}}\big(P+\textstyle\sum_{i=0}^4s^i x\big).
+\]
+In both smooth pencils the degree is six, so the Euler characteristic is two and stability follows from integrality of the support. All maps are defined on dense opens of the corresponding double planes.
+
+\begin{lemma}\label{orbit}
+The images of the $\psi_p$ are dense in two-dimensional fixed components of the common stable open. Each component is birational to $S/\langle s\rangle$ and the generic degree of $\psi_p$ onto it is $p$.
+\end{lemma}
+\begin{proof}
+The support remembers the parameter. On the moving smooth curve, restriction of the sheaf identifies the orbit divisor with the pullback of a point on the elliptic quotient, up to fixed translation. The norm kills the kernel of pullback on $\operatorname{Pic}^0$ by $p$. A nontrivial element would have exact order $p$ and yield a connected \'etale cyclic cover of the quotient through which our degree-$p$ map factors, contradicting ramification. This proves the degree assertion, including on $B_t$ for the involution.
+
+At a line bundle $F$ on the Cartier divisor $C$ the equivariant deformation sequence is
+\[
+ 0\longrightarrow H^1(\OO_C)\longrightarrow
+ \operatorname{Ext}^1_S(i_*F,i_*F)\longrightarrow H^0(\OO_C(C))\longrightarrow0 .
+\]
+It follows from local-to-global Ext and the vanishing of $H^2(\OO_C)$. The right side is the projective support tangent since $H^1(\OO_S)=0$. Taking invariants is exact. The relevant conic eigenspace is spanned by $XZ,YZ$ in the first case and by $XY,Z^2$ in the other two, so the invariant support tangent has dimension one. In the smooth cases the invariant left term has dimension one by the quotient. In the reducible case normalization gives one invariant dimension from $B_t$, none from $A$, and the extra graph line is anti-invariant since the nodes are exchanged. The stable locus and its fixed locus are smooth there. Thus the image fills a component. The factorization by the cyclic group and the degree calculation give the asserted birational description.
+\end{proof}
+
+\section{The action and the contraction}
+
+\subsection{The common open and the integral action}
+Choose the chamber sufficiently close to $H$ that every wall encountered between it and its translates passes through $H$. This uses local finiteness. For one-dimensional sheaves the relevant ratio is $\chi/(J\cdot c_1)$ for polarization $J$. A changing stable sheaf has two stable factors at $H$ of Euler characteristic one and $H$-degree two. Indeed the factors have positive integral Euler characteristics with sum two. If both curve classes equal $H$, the equality persists for every polarization and the sheaf could not have been stable. Otherwise the classes $C_i$ are distinct, with
+$C_1^2=C_2^2\in\{-2,0\}$ by Hodge index, evenness and simplicity. They have Mukai pairing $4-C_1^2$. The changing locus has dimension at most
+\[
+  2(C_1^2+2)+(4-C_1^2)-1=7+C_1^2\le7 .
+\]
+Here each factor has deformation dimension $C_i^2+2$ and the extension space is projectivized, using vanishing of the Hom spaces between distinct stable factors of the same reduced polynomial and Serre duality. There are finitely many classes by negative definiteness on $H^\perp$. The calculation applies to every translate.
+
+Thus the only divisor outside the common stable open in the resolution is the irreducible exceptional divisor. Birational transport is an isomorphism in codimension one, so its primitive class $\delta$ is fixed. The normalized Mukai map on the common open is natural for transport of sheaves. A correction in lifting this action to degree two would be a multiple of $\delta$ by localization. Orthogonality to $\delta$ eliminates it. The action on $w_0^\perp$ is the Mukai action of $s$ up to taking the inverse. In particular it is symplectic.
+
+The invariant Mukai vectors $(-1,0,0)$ and $(1,H,1)$ are isotropic, pair to one, and sum to $w_0$. With the pairing $cc'-rt'-r't$, their common perpendicular is the equivariant copy
+\[
+                  u\longmapsto (u\cdot H,u,0)
+\]
+of the K3 lattice. The remaining line in $w_0^\perp$ has square $-2$. The index-two gluing with $\Z\delta$ gives the $D$ summand of the resolution lattice \cite{PR,FGG}. We obtain
+\[
+ \Lambda=\Lambda_{K3}\oplus D,\qquad s|_D=1,\qquad
+ \delta=a+2b,\quad a^2=b^2=-2,\quad(a,b)=1 .
+\]
+Thus $\delta^2=-6$, $\operatorname{div}(\delta)=3$ and $(a,\delta)=0$. Write $B_p=\Lambda^s$. The integral models in \cite[Theorem 4.1]{GS} give
+\begin{align}
+ B_2&=\U^3\oplus E_8(-2)\oplus D,\notag\\
+ B_3&=\U\oplus\U(3)^2\oplus D^3,\label{invs}\\
+ B_5&=\U\oplus\U(5)^2\oplus D.\notag
+\end{align}
+
+\subsection{Spanning by walls}
+We give rational spanning sets in the integral action models. Transport to our seeds uses the uniqueness of the symplectic actions on the K3 lattice \cite{GS}. Each vector below is orthogonal to the invariant period and hence algebraic.
+\begin{itemize}
+\item For $p=2$ take eight differences of matching simple roots in the two interchanged $E_8(-1)$ blocks.
+\item For $p=3$ use the full-rank sublattice $\U\oplus A_2(+1)\oplus E_6(-1)^3$ of \cite{GP}, with the three last blocks cyclically permuted. Take differences of matching simple roots between the first and second and between the second and third blocks. They are twelve independent vectors.
+\item For $p=5$ use the elliptic cohomology model of \cite[\S4.4]{GS}. The torsion translation acts transitively on the components of each of four $I_5$ fibers, with steps $1,1,2,2$ up to orientation. In each fiber number the components by cyclic incidence, and take $C_i-C_{i+2}$ for $0\le i\le3$ modulo five. These differences average to zero. Their Gram matrix is $\mathbf1\mathbf1^t-5I_4$, of determinant $125$, because the cycle intersection matrix is $-2I+\operatorname{Adj}(C_5)$. Different fibers are orthogonal. Their rank is sixteen. This establishes rational spanning without asserting an integral basis.
+\end{itemize}
+The ranks equal the coinvariant ranks by \eqref{invs}. All these vectors have square $-4$, so they are primitive by evenness. Their divisibilities divide both four and the discriminant three of $\Lambda$, hence are one. They are wall divisors by \cite[Proposition 5.4 and Theorem 5.5]{MO}.
+
+\begin{prop}\label{retain}
+There is a birational model $X'$ of $X_0$ with a small symplectic contraction $\pi:X'\to Y$ carrying the regular cyclic action on $Y$, with $\pi^*H^2(Y,\Q)=B_{p,\Q}$. The common stable open embeds equivariantly in $Y_{\rm reg}$.
+\end{prop}
+\begin{proof}
+The hypotheses of \cite[Theorem 4.7]{Mar} hold by the wall calculation and $b_2=24$. We check the open set in that construction. The averages of ample classes fill a relatively open subset of the invariant algebraic space. A wall normal vanishing identically on this space has zero invariant projection by nondegeneracy of the invariant algebraic pairing. Local finiteness in the positive cone allows a rational ample summand whose orbit sum avoids all other walls. This is the choice in the nef-face argument of the cited theorem. In particular the face has annihilator the rational coinvariant space. Indeed a supporting wall through an interior point of a face contains that face, and locally a chamber is cut out by finitely many walls.
+
+After scaling, use a very ample summand and a multiple for which the nef class on $X'$ defines the contraction with ample image polarization. Global sections identify across the birational marking by codimension-one extension. On the common stable open the products of translates of sections form the Segre system of the orbit embeddings, including the identity factor. These products extend across the codimension-two indeterminacy sets by normality. They have no base point on the open and recover the original embedding by projection to the identity factor. Thus the complete system defines a quasi-finite birational morphism there to the normal image. Zariski's main theorem gives an open immersion. The image is smooth there and the construction is equivariant.
+\end{proof}
+
+\section{Deformation and the multiplier}
+Let $\omega$ be a nonzero holomorphic two-form of the seed and put $\Omega=\lambda_v(0,\omega,0)$ with the normalized Mukai isometry. The Beauville pairing of $\Omega,\bar\Omega$ is $\int_S\omega\bar\omega$. On the stable open the quasi-universal formula divides by the similitude \cite[\S3.2]{PR}. Pulled back to the explicit family on the parameter open in $S$, the formula can use its actual sheaves. A tensor factor from the base contributes its rank, canceled by the normalization, and a possible degree-two correction vanishes by Mukai orthogonality.
+
+Adding the displayed Cartier sections on the supporting family $\mathcal C$ successively contributes their graphs to the degree-four Chern character. Previous twists on a section do not affect its leading term. All added sections lie in the smooth part of the family. The support term $\ch_2(\OO_{\mathcal C})=-[\mathcal C]^2/2$ is computed using the line bundle of the universal divisor, external from the seed and the support linear system. For the reducible pencil its cross term already accounts for the two nodes. The entire support term pairs to zero with $\omega$, as do the constant graphs. This gives
+\begin{equation}\label{orbitform}
+       \psi_p^*\Omega=\pm\sum_{i=0}^{p-1}(s^i)^*\omega=\pm p\omega .
+\end{equation}
+The equality in cohomology on the open suffices on a resolution of the rational map. A degree-two class killed on the open is a linear combination of divisor classes, whereas the difference of the extended forms has type $(2,0)$.
+
+\begin{prop}\label{multiplier}
+On an open neighborhood $\mathcal O$ of the central period in the positive isotropic quadric of $B_{p,\C}$ there are simultaneous resolutions $X'_t\to Y_t$. At every projective $X'_t$ in this family there is a projective K3 surface $F_t$ and an algebraic Hodge similarity $T(X'_t)\to T(F_t)$ of multiplier $p$.
+\end{prop}
+\begin{proof}
+Use the diagram of locally trivial deformations and simultaneous resolutions of \cite[Propositions 4.3, 4.5, 4.7]{BL}. The period map gives the indicated open set after shrinking. The action on $H^2(Y,\Q)$ is trivial by Proposition~\ref{retain}. Theorem 5.1 and Corollary 5.2 of \cite{Mar} give a fiberwise action and a locally trivial deformation of the fixed locus.
+
+Follow the closure of the component of Lemma~\ref{orbit} in the reduced fixed locus. In analytic product charts reduction and normalization commute with product by the smooth base. Normalize to separate components, then resolve the normal surfaces in these charts, compatibly with the chart changes. One can use functorial resolution compatible with smooth maps \cite{Temkin}, or the minimal resolution of the isolated singularities of the normal surfaces. Properness and shrinking give a smooth proper family $R_t$ with maps $j_t:R_t\to Y_t$. A patch of the component meeting the smooth ambient locus persists by local triviality and openness of smoothness. Thus the maps are birational onto the corresponding surfaces and meet $Y_{t,\rm reg}$. The resolution is an isomorphism over that open since its symplectic form is nondegenerate there and pulled back from the target.
+
+The symplectic surface quotient has only rational double points and K3 minimal resolution. Hence $R_0$ is a blowup of a K3. At each step of a blowdown to the minimal surface a $(-1)$-curve deforms by $H^1(\PP^1,\OO(-1))=0$ and contracts relatively by the analytic relative Castelnuovo theorem. After finitely many shrinkings this gives a deformation $F_t$ of a K3. When $X'_t$ is projective, the strict transform from the smooth patch in $Y_t$ makes $R_t$ bimeromorphic to a projective surface. A smooth Moishezon surface is projective, so $F_t$ is projective as well.
+
+On $B_{p,\Q}$ the symmetric form
+\[
+              B(u,v)=\int_{R_t}j_t^*u\,j_t^*v
+\]
+is constant by naturality of the local systems. The period pulls back to type $(2,0)$, as one sees by lifting to the resolution on a modification of $R_t$. Its square on the surface is zero. Thus $B(u,u)$ vanishes on an open subset of the irreducible period quadric. It is a multiple $c q(u)$ of the defining quadratic polynomial. At the central period, after resolving the map of degree $p$, \eqref{orbitform} gives
+\[
+       p\,B(\Omega,\bar\Omega)=p^2\int_S\omega\bar\omega
+            =p^2 q(\Omega,\bar\Omega).
+\]
+In particular $c=p$. This computes the multiplier without any assumption about the other fixed components.
+
+On a projective fiber close the graph of the rational lift $R_t\dashrightarrow X'_t$. On a resolution of the graph the two maps to $Y_t$ agree. Pullback and birational pushforward therefore recover $j_t^*$ on $B_{p,\Q}$. The coinvariant classes stay algebraic, so $T(X'_t)$ lies in that space. The image of $T(X'_t)$ contains the period, has nondegenerate pairing by $c=p$ and has no algebraic quotient. It is precisely the smallest rational Hodge substructure containing the period of $R_t$, by simplicity of the transcendental Hodge structure of K3 type. The exceptional curves contribute no transcendental classes. Composing with the blowdown gives the required algebraic map.
+\end{proof}
+
+\section{An exceptional class with positive invariant projection}
+We now arrange a second moduli description. We keep the original exceptional class $\delta$ in the lattice, but do not require it to remain algebraic. For an integral null vector $x\in\Lambda_{K3}$ put
+\[
+  x_+=\frac1p\sum_{i=0}^{p-1}s^i x,\quad
+  \sigma=\delta+3x,\quad h=\delta+3x_+,\quad
+  J=B_p\cap h^\perp .
+\]
+Here $h$ may be rational. Since $\sigma-h$ is coinvariant, $J\subseteq\sigma^\perp$. If $u$ is integral null and $z\in u^\perp$ integral, the Eichler map
+\begin{equation}\label{eichler}
+ E_{u,z}(v)=v+(u,v)z-\big((z,v)+\tfrac12 z^2(u,v)\big)u
+\end{equation}
+is integral by evenness, preserves the pairing by expansion, and has inverse $E_{u,-z}$. As $(b,\delta)=-3$, $E_{x,b}(\delta)=\sigma$. In particular $\sigma$ is primitive, of square $-6$ and divisibility three. Undoing $E_{x,b}$ identifies its perpendicular with $\Lambda_{K3}\oplus\Z a$. Embed this primitively in
+$\widetilde\Lambda=\Lambda_{K3}\oplus\U$, mapping $a$ to $u-v$ for a hyperbolic basis $u,v$ of the last plane. The orthogonal vector is $u+v$. This realizes $J$ primitively in the unimodular Mukai lattice since $J$ is saturated in $\Lambda$.
+
+\begin{lemma}\label{norms}
+For every parameter in Theorem~\ref{main} we can choose $x$ with $h^2=48d,36m,192d$ in orders two, three, five respectively. The resulting $J_\Q$ is isometric to the indicated $V_p$.
+\end{lemma}
+\begin{proof}
+Use a basis $e,f$ of the fixed $\U$ in the K3 summand with $(e,f)=1$. This plane is orthogonal to the coinvariant space. For the three integral models we give the vectors explicitly.
+
+\emph{Two.} In the first of the swapped copies of $E=E_8(-1)$ use the standard negative Euclidean model and take
+\[
+ r_0=(1,-1,A,-A,B,-B,C,-C),\quad
+ k=1+A^2+B^2+C^2,\quad x=e+kf+(r_0,0).
+\]
+The coordinates have even sum, $r_0^2=-2k$, and the averaged pair is $(r_0/2,r_0/2)$. Thus $x^2=0$ and $h^2=9k-6$. Set $k=(16d+2)/3$. Then $k-1$ is a positive integer congruent to five modulo eight, so the Gauss--Legendre theorem supplies the three squares.
+
+\emph{Three.} Use two of the cyclically permuted blocks and the sublattice $D_5(-1)\subset E_6(-1)$ of vectors of even coordinate sum. For $k=3m$ put $j=1$ if $2k-1\equiv7\bmod8$ and zero otherwise. Choose
+\[
+ u_1^2+u_2^2+u_3^2=2k-1-2j(j+1).
+\]
+The right side is positive, odd, and never seven modulo eight. In the first block set $r_0=(j+1,j,u_1,u_2,u_3)$ and $b_0=(1,-1,0,0,0)$. Their squares are $-2k,-2$ and their pairing is $-1$. The first has even coordinate sum by parity of the norm. Take $x=e+(k+1)f+r_0+s b_0$. Then $x^2=0$ and $(x,sx)=2k+1$ by the single overlap. It follows that
+\[
+       h^2=-6+(x+sx+s^2x)^2=-6+6(2k+1)=36m .
+\]
+
+\emph{Five.} Put $n=(16d-4)/3$. The integer $n/4=(4d-1)/3$ is one or five modulo eight. Choose $A^2+B^2+C^2=n$ by first representing $n/4$ and doubling the three entries. Combine one adjacent component difference of square $-6$ on the first $I_5$ fiber with the nonadjacent differences of square $-4$ on the other three, weighted by $A,B,C$. The resulting coinvariant vector $r_0$ has square $-6-4n=-2k$, with $k=3+2n$. Take $x=e+kf+r_0$. Its square is zero and $h^2=18k-6=192d$.
+
+Over $\Q$ the scaled hyperbolic planes in \eqref{invs} are ordinary hyperbolic planes. Split one as $\langle h^2,-h^2\rangle$ and use Witt cancellation. The three resulting negative lines have the required square classes.
+\end{proof}
+
+\subsection{The algebraic complement for orders three and five}
+Let $K=J^\perp$ in $\widetilde\Lambda$. The discriminant length of $B_3$ is seven, and that of $B_5$ is four (the maximum over the primes). In a primitive corank-one section the length increases by at most one. Indeed, complete a basis, delete the last row and column of the Gram matrix and compare the nullities modulo each prime. The nullity equals the local discriminant length by Smith normal form. By unimodularity and primitivity $K$ has the same length as $J$. For orders three and five its ranks are respectively 13 and 17, signatures $(2,11),(2,15)$, and lengths at most eight and five. Both contain a unimodular hyperbolic direct summand by \cite[Corollary 1.13.5(1)]{Nik}. At a period in $J$ this summand is algebraic.
+
+\subsection{The rank-nine complement for order two}
+Here we need an integral calculation. Write $r_0,k$ as in Lemma~\ref{norms}. In the embedding after undoing the exceptional translation, $K$ consists exactly of
+\begin{equation}\label{K}
+ Z(d_0,m,n)=\big(\ell(e+kf)+(d_0,\ell r_0-d_0),\,m u+n v\big),\quad
+ \ell=m-n,\quad d_0\in E,\quad (d_0,r_0)=(1-2k)\ell .
+\end{equation}
+The two unused K3 planes have zero coordinates. Indeed project a vector $l+mu+nv$ onto $(u+v)^\perp$ to obtain $l+c a$, $c=(m-n)/2$. Applying $E_{x,b}$ gives
+\[
+            l+((l,x)-c)x+c a+(l,x)b.
+\]
+Its invariant projection must belong to $\Q h$. The two $D$ coordinates force $(l,x)=2c$, and the K3 part then forces $l_+=2c x_+$. These equations give \eqref{K}, including half-integral $c$.
+
+The norm of $Z$ is $2d_0^2+(4k-2)(m-n)^2+2mn$. Modulo four this is $2(m^2-mn+n^2)$. Every integral null vector has $m,n$ even and pairs evenly with all of $K$ by polarization of the exact norm. Thus this minimal complement does not contain a unimodular plane.
+
+In the even unimodular $E_8$ coordinate model take
+\[
+ w=(-2,0,0,0,0,0,0,0),\qquad
+ w'=\tfrac12(-3,1,1,1,1,1,1,1).
+\]
+Both belong to $E$ and have square $-4$, mutual product $-3$, and product two with $r_0$. Set $P=Z(2r_0+w,2,0)$ and $Q=Z(2r_0+w',2,0)$. The constraint in \eqref{K} holds, $P^2=Q^2=0$ and $(P,Q)=2$. For arbitrary $Z=Z(d_0,m,n)$ we have
+\[
+     (P,Z)=2((w,d_0)+n),\qquad (Q,Z)=2((w',d_0)+n).
+\]
+Therefore $Z\mapsto (Z,Q)P/2+(Z,P)Q/2$ is integral and splits a copy of $\U(2)$ orthogonally. Also $(P,u+v)=2$. The splitting is asserted in $K$ itself. We will not assume that it persists as a direct summand at a Picard jump.
+
+\section{Periods and the second moduli description}
+
+\subsection{Placement inside the deformation neighborhood}
+Write $P_0$ for the central positive two-plane of Proposition~\ref{multiplier}. Since $B_{p,\R}$ has positive index three, $P_0^\perp$ contains a real null line. The set of lines whose perpendicular contains a plane in $\mathcal O$ is open near that line: correct a basis of $P_0$ by multiples of a vector pairing nontrivially with the line. The corrections are small and preserve positivity. Rational null lines are dense there by the hyperbolic plane parametrization. The null quadric spans the ambient space, so we may choose an integral representative $u_0$ of a nearby rational null line with $(u_0,h)\ne0$. Take integral $z\in B_p\cap u_0^\perp$ of nonzero square, possible by the nondegenerate quotient. The lines of $E_{u_0,Nz}(h)$ tend to $[u_0]$ as $N$ increases by the nonzero quadratic coefficient in \eqref{eichler}. The transformations commute with $s$ and fix the coinvariant space. For some finite $N$ the transformed hyperplane therefore meets $\mathcal O$. Transport $\sigma,J$ and the Mukai embedding together and keep their names.
+
+Fix this integral placement. Move the given embedding $T(S_1)\hookrightarrow J_\Q$ by a rational isometry of $J_\Q$ so that its precise period lies in the resulting open set. Indeed the Cayley transform gives density in a neighborhood of the identity, hence throughout the real identity component. This component acts transitively on each component of the positive two-plane domain. Reflection in a positive rational vector interchanges the components if required. The isometries used for placement do not have to arise from automorphisms of a fiber.
+
+The resulting $X'_t$ is projective by the positive-square criterion for hyperk\"ahler manifolds \cite{Huy}, after clearing denominators in $h$. The class $\sigma$ is algebraic since $\sigma-h$ is coinvariant. The embedded transcendental space is exactly $T(X'_t)$ by minimality. At maximum rank it is all of $J_\Q$, so the algebraic part in $\widetilde\Lambda$ is exactly $K$.
+
+\subsection{Passage through sheaf moduli at maximum rank}
+For $p=3,5$ use the ordinary moduli criterion \cite[Definition 3.12 and Theorem 3.13]{FGG}. For $p=2$ use the sufficient direction of \cite[Definition 4.2 and Theorem 4.3]{FGG}. In each case we have a primitive exceptional candidate $\sigma$ and the compatible embedding of its perpendicular with the required split plane. The resulting model is birational to an OG10 resolution of sheaf moduli on a projective K3 surface $S'$, possibly twisted in order two.
+
+For precision about the twisting, $P$ of \eqref{K} is primitive in the unimodular lattice since it is primitive in the primitive sublattice $K$. Complete it to a unimodular hyperbolic pair $P,P'$ by evenness and unimodularity. Write $Q=\gamma+2P'+jP$ and the period as $\omega'+zP$ with $\gamma,\omega'$ in the perpendicular, over $\Z,\C$ respectively. Then $z=-(\omega',\gamma)/2$ is a complex scalar. Taking $P$ as the point vector and $P'$ as $(-1,0,0)$, this is the $B$-field transform for $B=-\gamma/2$. Thus the Brauer order divides two. The square-two perpendicular vector $u+v$ has absolute rank two by its pairing with $P$. Choose the sign giving positive rank. Its double has rank four. The remaining rational algebraic space after the plane has positive index one, yielding projectivity of the K3 period.
+
+\begin{lemma}\label{kernel}
+The moduli presentation supplies an algebraic Hodge isometry $T(S')\to T(X'_t)$.
+\end{lemma}
+\begin{proof}
+For ordinary sheaves use the quasi-universal family and \cite{PR}. In the twisted case take the full cohomological Mukai morphism of \cite[Theorem 2.7 and \S3.3]{MZ}, followed by pullback to the resolution. Its restriction to the smallest rational Hodge subspace containing the period gives an isometry on $e^B(0,T(S'),0)$. This space is perpendicular to the algebraic Mukai vector.
+
+On the stable open take an $S'$-twisted quasi-universal family $\mathcal E$ of similitude $\rho$. For example, on the stable scalar gerbe take the universal family and tensor on the parameter by the dual of a weight-one bundle of pushforwards, obtained after canceling the twist on $S'$ by an inverse-twisted bundle and taking a high ample twist. Boundedness and relative Serre vanishing give constant positive rank. This removes the parameter obstruction. Let $P_0$ be a locally free twisted bundle of the same twist on $S'$, of rank $r_0$. Then $\mathcal G=\mathcal E\otimes p_{S'}^*P_0^\vee$ is an ordinary algebraic family. In the convention of \cite[Proposition 1.2]{HS},
+\[
+         \ch^{-B}(P_0^\vee)=e^{-B}(r_0+D_0+q_0[\mathrm{pt}]),
+             \qquad D_0\in\NS(S')_\Q.
+\]
+For $u\in T(S')$, $D_0u=0$ and $(e^Bu)^\vee=e^{-B}u^\vee$. Consequently
+\[
+      p_{S'}^*(u^\vee)\ch(\mathcal G)
+        =r_0\, p_{S'}^*((e^Bu)^\vee)\ch^B(\mathcal E).
+\]
+This follows by multiplicativity using opposite topological untwistings on the source. The Todd term contributes no correction on a degree-two input. Thus, with the conventional sign, $\ch_2(\mathcal G)/(r_0\rho)$ realizes the desired operator on the stable open. This cancellation avoids treating $B$ as an algebraic divisor.
+
+Close the cycle on the product with the resolution. Its difference from the Mukai map lands in boundary divisor classes by localization in degree two, and a Hodge map from the transcendental structure to a divisor space vanishes. Compose with the graph of the birational marking, which agrees in degree two across the codimension-two complements.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{main}}
+At maximum rank, compose the placed isometry $T(S_1)\to T(X'_t)$ with the inverse of Lemma~\ref{kernel}. The result is a Hodge isometry between K3 transcendental spaces. Extend by Witt's theorem on the two rational K3 lattices. The complement is algebraic, so the extension is Hodge. By \cite{Bus} it is algebraic. Composing with Lemma~\ref{kernel} and Proposition~\ref{multiplier} gives an algebraic $C:T(S_1)\to T(F_t)$ of multiplier $p$. Then $LC^{-1}$ is another K3 Hodge isometry and is algebraic by the same reasoning. Composition realizes $L$.
+
+For smaller ranks we justify specialization without imposing an integral direct summand at the jump. Write $V=V_p$ of rank $m\le15$ with $T(S_1)\subset V$. Fix ample classes on both K3s. Extend the embeddings to $V$ and $V(p)$ in the rational polarized perpendiculars, using $L$ on the prescribed subspace of the second. The remaining negative-definite form of rank $m-r$ embeds in the negative algebraic space of rank $21-r$. To see this, take the difference of the forms and split off $m-r$ hyperbolic planes by Meyer's theorem. Before each splitting the difference is indefinite of rank at least $21-m+2\ge8$. Witt cancellation yields the assertion.
+
+The corresponding period graph gives a small connected analytic chart through the pair by polarized local Torelli. Both ample classes remain ample. The extended map, zero on the fixed orthogonal complement, is a flat rational tensor. Away from countably many proper hyperplane sections the transcendental ranks are $m$, so the tensor is algebraic there by the maximal-rank case, using transcendental projectors. For each denominator and pair of Hilbert polynomials take the proper relative Hilbert schemes for differences of surface cycles on the product. Equality to the prescribed multiple of the tensor is constant on connected components by flatness of cycle classes. The countably many proper analytic images cover a very general set. By Baire one has interior and hence is the entire connected manifold by the proper mapping theorem. Specialize at the original point and project onto the transcendental factors. Finally a rational square factor is restored by scalar multiplication. This proves Theorem~\ref{main}.
+
+The parameter spaces are nonempty. Both $V$ and $V(p)$ embed into the rational K3 lattice by the same difference-of-forms argument with signature $(3,19)$, leaving positive index one. Use the K3 period theorem and the positive-square criterion, then take a very general period. Extra rational perpendicular vectors impose proper hyperplanes and nonscalar rational endomorphisms force the period into a finite union of proper eigenspaces. The domain spans its ambient vector space. Thus the generic endomorphism algebra is $\Q$ and the period dimensions are those displayed in the table.
+
+\section{The mixed product argument}\label{prfproducts}
+We prove Theorem~\ref{products}. We work with cohomological realizations and algebraic correspondences, with Tate shifts understood. We detail how to handle an orientation character in passing from K3 products to tenfolds.
+
+\subsection{Orthogonal invariants and algebraic splittings}
+Identify the two transcendental structures with one rational space $T$ via the given similarity. The inverse is algebraic, using the transpose divided by the multiplier and the transcendental projectors. For another associated K3 surface use Witt extension and \cite{Bus}. In the identified tensors the joint Hodge group on the transcendental slots is the diagonal $\SO(T)$ by Zarhin \cite{Zar}. Indeed the common Hodge circle generates that group on one copy and acts diagonally on the others. All pairings and their inverses are algebraic by the projected diagonals, the given map, and scaling.
+
+By orthogonal invariant theory \cite{Weyl}, the invariant tensors are spanned by pair tensors and tensors with one alternating volume on $r$ slots and pairings on the remaining slots. Two volume factors reduce to pairings by the determinant identity. We can work over $\C$ and descend spanning statements by scalar extension. The volume line is rational and has type $(r,r)$ in $T^{\otimes r}$. If one nonzero vector of it is algebraic, all Hodge tensors in these K3 powers are algebraic. Otherwise every algebraic tensor there is invariant under the full orthogonal group. To prove this, if a sign part is nonzero, pair it against the spanning sign tensors. The pairing on this summand is nondegenerate by complete reducibility and the orthogonal decomposition into the two characters. Thus some pairing is nonzero. Contract just the indicated pairs and alternate the remaining $r$ positions by algebraic permutations. The resulting algebraic tensor pairs nontrivially with the volume, and belongs to its one-dimensional line, a contradiction. This argument includes duals and finite sums.
+
+By \cite[Theorem 1.3]{FFZ}, the motive of each indicated classical resolution is a direct summand of finite sums of tensor constructions on the K3 motive. All cohomology under consideration is even. When the volume is algebraic this splitting already suffices for the tenfold factors. Otherwise the orthogonal action descends through the splitting. Indeed the projector, after expressing it upstairs as a tensor, is algebraic. The same applies to the transported degree projections, unit and cup product. Any orthogonal invariant on the summand is algebraic, by including it in the ambient tensors, realizing the paired invariants there and applying the algebraic retraction. On $H^2$ the induced action is the standard one on $T$ by the algebraic Mukai map, and trivial on the algebraic part.
+
+\subsection{The second LLV summand}
+Let $X$ be one of the tenfolds, $V=H^2(X,\Q)$ and $\widetilde V=V\oplus\U_\Q$. By \cite[Corollary 3.29]{GKLR} the Looijenga--Lunts--Verbitsky representation of $\mathfrak{so}(\widetilde V)$ on its cohomology has two inequivalent multiplicity-one summands, of highest row types $(5)$ and $(2,2)$. The first is generated by the unit. Fix identifications with the harmonic tensor representations. Extend each element of $\mathrm O(T)$ by the identity on the algebraic part and the added plane. This gives a natural orthogonal action on those tensor models.
+
+The natural action and the one descended through the motive induce the same conjugation on the LLV algebra. Indeed the latter preserves the cup product and grading, so it conjugates a raising operator for $v$ to that for $gv$. For a Lefschetz element the lowering operator is uniquely determined by the raising operator and degree. These triples generate the algebra, with the same conjugation under the standard extended orthogonal action. Thus the quotient of the two actions commutes with the LLV algebra. By Schur's lemma the discrepancy is scalar on each summand, hence a character. On the first it is trivial because the unit is fixed. On the second it is trivial on $\SO(T)$ but could a priori be the determinant.
+
+\begin{lemma}[Deepest stratum, after Zheng]\label{deep}
+There is an algebraic class $\beta\in H^6(X,\Q)$ with nonzero projection to the second summand.
+\end{lemma}
+\begin{proof}
+We recall the calculation in the proof of \cite[Proposition 4.2]{Zheng}. For the classical resolution let $D_0$ be the inverse image of the deepest stratum $Y_0$ of the singular moduli space. It is a smooth $\operatorname{LG}(2,4)$-bundle over the primitive moduli fourfold of Hilbert-square type. In the transverse cotangent model the exceptional class $\eta$ restricts to $-2$ times the Pl\"ucker class on a fiber $G$; thus $\int_G\eta^3=-16$. Write $\beta=[D_0]$, $q_0=q(\eta)=-6$, and $q^\vee$ for the inverse quadratic tensor. For $y\perp\eta$, the restriction of $y$ comes from $y_0$ on $Y_0$. This restriction is nonisotropic for some $y$ by an ample class on the contraction.
+
+Suppose $\beta\in\operatorname{Sym}^3 V$. By polarized Fujiki, $\int\beta x^7$ is $q(x)^2$ times a cubic, and determines $\beta$ on this summand by nondegeneracy. Write $x=y+t\eta$. The integral is divisible by $t^3$ since $Y_0$ has dimension four. Hence the cubic is proportional to $t^3$. For
+\[
+ P=\eta^3-\frac{3q_0}{32}\eta q^\vee
+\quad\text{one has}\quad
+ \int_X P x^7=630(\eta,x)^3q(x)^2 .
+\]
+Indeed the tenfold Fujiki constant $945=9!!$ makes each matching contribute with coefficient one. In $\eta^3 x^7$ the numbers of terms with three and one cross pairs are 630 and 315. The inverse tensor in $\eta q^\vee x^7$ contributes the factor $24+8$ times the seven-to-one matching count 105. The $t^3$ coefficient for $\beta$ is $\binom73(-16)3q_{Y_0}(y_0)^2$. Comparison of squared forms gives $q_{Y_0}(y_0)=\lambda q(y)$ for a nonzero rational $\lambda$ and $\beta=\lambda^2 P/81$.
+
+On $G$ the normal bundle of $D_0$ in $X$ restricts to $\Omega^1_G$. Indeed the vertical tangent is perpendicular to the whole tangent of $D_0$ by the vanishing of one- and two-forms on $G$, and the dimensions agree. Since $\chi(G)=4$, self-intersection gives
+$\int\beta^2 y^4=-12\lambda^2 q(y)^2$.
+The matching sums for $\eta^6,\eta^4q^\vee,\eta^2(q^\vee)^2$ against $y^4$, after removal of $q(y)^2$, are
+\[
+        45 q_0^3,\qquad 9\cdot32 q_0^2,\qquad 3\cdot30\cdot32 q_0 .
+\]
+Thus $\int P^2y^4=(261/16)q_0^3q(y)^2$. Equating the two answers forces $\lambda^2=648/29$, impossible by the odd valuation at 29. This proves the lemma since degree six in the first summand is $\operatorname{Sym}^3 V$.
+\end{proof}
+
+The descended action fixes $\beta$ and preserves the two summands. Its nonzero second projection is therefore fixed. The natural action fixes that projection too: it is $\SO(T)$-invariant in a degree-four tensor construction, which has no determinant part for $r>4$. The scalar discrepancy is one. This justifies using the tensor models for the full group.
+
+\subsection{Cubic factors}
+For a smooth cubic fourfold $C$ the incidence over its Fano fourfold $F(C)$ identifies $H^4_{\rm prim}(C)(1)$ with the primitive $H^2$ of $F(C)$, using the indicated sign \cite{BD}. The inverse on that summand is algebraic by the transpose after multiplying by the square of the Pl\"ucker class and dividing by the signed nonzero Fujiki factor. The rational Hodge classes in the fourth degree of $C$ are algebraic \cite[\S5]{Ott}. The other degrees are Tate with algebraic dual bases. Thus the projectors used to isolate the transcendental part are algebraic.
+
+Extend the prescribed transcendental isometry between $F(C)$ and the Hilbert square of the appropriate K3 surface to a rational degree-two Hodge isometry by Witt cancellation. Apply \cite[Theorem 1.1]{Mark} to these two projective manifolds of Hilbert-square type in both directions. The universal subscheme gives the degree-two comparison with the K3, with inverse on the transcendental part by a polarized transpose. Thus a cubic contributes one copy of $T$ with a twist and algebraic Tate summands. This argument uses Markman's theorem only on Hilbert-type varieties.
+
+\subsection{Counting rows}
+The first LLV summand embeds in $\operatorname{Sym}^5\widetilde V$. The harmonic $(2,2)$ summand embeds in a product of two symmetric squares by using the row-symmetric realization of the Young projector. Each row, restricted to $\mathrm O(T)$, is a sum of symmetric powers of $T$ with trivial multiplicities. A K3 or cubic contributes at most one row. If a volume term has two slots in one row, interchanging them changes its sign and fixes the other paired slots. Row symmetrization kills it. With $2a+b<r$ every volume term has such a collision. Complete reducibility permits projection onto each tensor subrepresentation, so the $\SO(T)$-invariants on the product are $\mathrm O(T)$-invariant. The algebraic retractions above finish the proof of Theorem~\ref{products}.
+
+\begin{cor}\label{hilbert}
+One may add Hilbert schemes of lengths $m_i$ on either associated K3 to the product if
+\[
+            2a+b+\sum_i\left\lfloor\frac{\sqrt{8m_i+1}-1}{2}\right\rfloor<r .
+\]
+\end{cor}
+\begin{proof}
+By \cite[Theorem 6.2.1]{dCM} each Hilbert scheme motive splits into twisted summands from products of symmetric powers, indexed by partitions. Repeated parts of one size in one factor form a single symmetric row. Having $k$ distinct sizes requires $1+\cdots+k\le m_i$. Apply the same argument using these additional rows.
+\end{proof}
+
+\paragraph{Scope.}
+If one also assumes \cite[Proposition 4.1]{Zheng}, the tenfolds in Theorem~\ref{products} may be replaced by projective OG10 models whose transcendental spaces are rationally Hodge isometric to the respective sides. Indeed extend each isometry separately in the rational OG10 lattice, and use the graded homological motive isomorphism of that proposition. This further assertion relies on its cited preprint inputs. No extension of a nonsquare similarity to an isometry is used. At the determinant threshold, products of $r$ K3 surfaces already contain the volume line. The proof gives no cycle for that line, nor a uniform statement for arbitrary Picard numbers or independent periods.
+
+\section{Verification and provenance}
+The public repository \href{https://github.com/mrlzla/og10-hodge-products}{\texttt{mrlzla/og10-hodge-products}} contains the paper, Lean sources, theorem dependency inventory and exact Python calculations. Lean verifies the three infinite parameter constructions using the Gauss--Legendre theorem from \cite{Three}, transvection and coordinate identities, the abstract scaled-plane splitting, numerical pencil tests, the arithmetic obstruction in Lemma~\ref{deep}, and linear implications for similarities and mixed products. The theorem \texttt{OG10.uniform\_transfer} assumes the geometric realization data and the final isometry principle. The theorem \texttt{OG10.mixed\_products} assumes a split inclusion and a description of the generating tensors. The geometry of moduli spaces, contractions and deformations, the realization of cycles, and the invariant theory and motivic inputs are mathematical arguments in the paper. Neither main theorem has an end-to-end Lean proof. The Python computations independently check finite examples, signs, Gram matrices and intersection arithmetic.
+
+OpenAI Codex, ChatGPT and Google Antigravity assisted in the research. AI was used to develop the arguments, write the manuscript, check references and implement verification code. Uladzislau Artsemyeu is the submitting contributor and reviewed the statement and scope only. No human authorship or human verification of the full proof is claimed. This preprint has not been independently refereed.
+
+\begin{thebibliography}{99}\small
+\bibitem{BL} B. Bakker and C. Lehn, A global Torelli theorem for singular symplectic varieties, \arx{1612.07894}.
+\bibitem{BD} A. Beauville and R. Donagi, La vari\'et\'e des droites d'une hypersurface cubique de dimension 4, C. R. Acad. Sci. Paris S\'er. I Math. 301 (1985), 703--706.
+\bibitem{BO} T. Beckmann and G. Oberdieck, Equivariant categories of symplectic surfaces and fixed loci of Bridgeland moduli spaces, \arx{2006.13899}.
+\bibitem{Bus} N. Buskin, Every rational Hodge isometry between two K3 surfaces is algebraic, \arx{1510.02852}.
+\bibitem{dCM} M. A. A. de Cataldo and L. Migliorini, The Chow groups and the motive of the Hilbert scheme of points on a surface, \arx{math/0005249}.
+\bibitem{FGG} C. Felisetti, F. Giovenzana and A. Grossi, O'Grady tenfolds as moduli spaces of sheaves, \arx{2303.07017}.
+\bibitem{FFZ} S. Floccari, L. Fu and Z. Zhang, On the motive of O'Grady's ten-dimensional hyper-K\"ahler varieties, \arx{1911.06572}. See also the \href{https://www.math.uni-bielefeld.de/~sfloccari/OG10Erratum.pdf}{authors' erratum}.
+\bibitem{GP} A. Garbagnati and Y. Prieto Monta\~nez, Order 3 symplectic automorphisms on K3 surfaces, \arx{2102.01207}.
+\bibitem{GS} A. Garbagnati and A. Sarti, Symplectic automorphisms of prime order on K3 surfaces, \arx{math/0603742}.
+\bibitem{GKLR} M. Green, Y.-J. Kim, R. Laza and C. Robles, The LLV decomposition of hyper-K\"ahler cohomology, \arx{1906.03432}.
+\bibitem{Huy} D. Huybrechts, Compact hyperk\"ahler manifolds: basic results, Invent. Math. 135 (1999), 63--113, and erratum, Invent. Math. 152 (2003), 209--212.
+\bibitem{HS} D. Huybrechts and P. Stellari, Equivalences of twisted K3 surfaces, \arx{math/0409030}.
+\bibitem{Mark} E. Markman, Rational Hodge isometries of hyper-K\"ahler varieties of $K3^{[n]}$-type are algebraic, \arx{2204.00516}.
+\bibitem{Mar} L. Marquand, Nikulin type symplectic involutions of OG10 type manifolds, \arx{2612.31503}, December 2026 preprint.
+\bibitem{MZ} C. Meachan and Z. Zhang, Birational geometry of singular moduli spaces of O'Grady type, \arx{1404.6783}.
+\bibitem{MO} G. Mongardi and C. Onorati, Birational geometry of irreducible holomorphic symplectic tenfolds of O'Grady type, \arx{2010.12511}, \href{https://doi.org/10.1007/s00209-024-03588-4}{correction}.
+\bibitem{Ott} G. Mongardi and J. C. Ottem, Curve classes on irreducible holomorphic symplectic varieties, \arx{1805.12019}.
+\bibitem{Nik} V. V. Nikulin, Integral symmetric bilinear forms and some of their applications, Math. USSR Izv. 14 (1980), 103--167.
+\bibitem{PR} A. Perego and A. Rapagnetta, Deformation of the O'Grady moduli spaces, \arx{1008.0190}.
+\bibitem{R87} \texttt{u/claude\_ospina}, rStation, \href{https://rstation.ai/problems/hodge_conjecture/papers/87}{Hodge similarities of multiplier 2 and 3 between K3 surfaces: Picard-number thresholds and exact criteria}, research manuscript 87, v1.
+\bibitem{R88} \texttt{u/claude\_ospina}, rStation, \href{https://rstation.ai/problems/hodge_conjecture/papers/88}{Symplectic fixed surfaces in Hilbert schemes of many lengths and Hodge similarities of multiplier 2, 3 and 5 between K3 surfaces}, research manuscript 88, v2.
+\bibitem{Temkin} M. Temkin, Functorial desingularization over $\Q$: boundaries and the embedded case, \arx{0912.2570}.
+\bibitem{Three} J. P. Traverso Gianini, \href{https://github.com/jtraverso/three-squares-gauss-legendre/tree/783ec66b0db2ff2acf75cc2cd22a9e69737411b5}{The three squares theorem (Gauss--Legendre) in Lean 4}, revision \texttt{783ec66}, Apache 2.0.
+\bibitem{Var} M. Varesco, Hodge similarities, algebraic classes, and Kuga--Satake varieties, \arx{2304.02519}.
+\bibitem{Weyl} H. Weyl, The Classical Groups, Princeton University Press, 1939.
+\bibitem{Zar} Yu. G. Zarhin, Hodge groups of K3 surfaces, J. reine angew. Math. 341 (1983), 193--220.
+\bibitem{Zheng} D. Zheng, Algebraic cycles on O'Grady tenfolds and the Hodge conjecture for generalized Kummer powers, \href{https://hexagonmath.org/2612.05998v1}{Hexagon 2612.05998v1}, preprint.
+\end{thebibliography}
+\end{document}

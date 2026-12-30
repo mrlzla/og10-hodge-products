@@ -1,0 +1,6 @@
+2 conics [(0, 1, 1), (1, 0, 1)] smooth test branches passed
+3 conics [(0, 0, 2), (1, 1, 0)] smooth test branches passed
+5 conics [(0, 0, 2), (1, 1, 0)] smooth test branches passed
+Four I5 blocks: rank 16, sublattice index 625; every unit rotation tested
+Six saturated kernel reconstructions from the original form passed, including all 512 mod-2 residue vectors per kernel.
+PASS
