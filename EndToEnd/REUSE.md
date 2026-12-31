@@ -1,5 +1,7 @@
 # Lean reuse audit for the OG10 manuscript
 
+This is the initial dependency survey. The [current build record](README.md) and [axiom audit](verification.txt) supersede the implementation status below for Lefschetz (1,1), geometric composition and the Theorem 1 interface.
+
 The target is [the main paper](../paper/og10.tex), especially Theorems 1 and 2. This audit distinguishes source matches, successful builds and missing identifications. It does not claim that a search found every private or unindexed formalization.
 
 ## Which library to build on

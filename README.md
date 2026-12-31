@@ -1,6 +1,6 @@
 # Hodge similarities from singular O’Grady tenfolds and the Hodge conjecture for mixed products
 
-[Read the paper](paper/og10.pdf) · [LaTeX source](paper/og10.tex) · [Lean sources](OG10) · [Dependency report](axioms.log) · [Python checks](checks)
+[Read the paper](paper/og10.pdf) · [LaTeX source](paper/og10.tex) · [Standalone Lean suite](OG10) · [Scheme-level Lean suite](EndToEnd/README.md) · [Dependency report](axioms.log) · [Python checks](checks)
 
 Research preprint. Uladzislau Artsemyeu is the submitting contributor. OpenAI Codex, ChatGPT and Google Antigravity assisted with the research. The contributor reviewed the statement and scope only. No human authorship or human verification of the full proof is claimed. The paper has not been independently refereed.
 
@@ -14,11 +14,16 @@ A fixed surface on a singular model of an O’Grady tenfold gives a corresponden
 | 3 | 11 | 9 | 5 |
 | 5 | 7 | 5 | 3 |
 
-Theorem 2 concerns paired periods with rational scalar Hodge endomorphisms and an algebraic similarity. For the indicated classical tenfolds, K3s and cubic fourfolds, the bound is **2a + b < r** with a tenfolds, b other factors and transcendental rank r. The embedding conditions in Theorem 1 and the association hypotheses in Theorem 2 are essential to the scope. The general Hodge conjecture and the determinant cycle for all powers remain open here.
+By local–global arguments (Corollary 2), Theorem 1 yields unconditional algebraicity of multiplier-2 similarities for all projective K3 surfaces with **ρ(S₁) ≥ 10** (and away from a single Q₃-class at ρ = 9: det T ∈ Q₃ˣ² and h₃(T) = −1), and of multiplier-3 similarities for **ρ(S₁) ≥ 13** (already reached in rStation 88, with complementary rank-10 tests and new rank 11). A scope remark summarizes the non-induced prime-order OG10 involutions of Marquand–Muller, including the Fujiki obstruction on the 8-dimensional Prym component of the rank-18 `E₆(-2)` involution.
+
+Theorem 3 concerns paired periods with rational scalar Hodge endomorphisms and an algebraic similarity. For the indicated classical tenfolds, K3s and cubic fourfolds, the bound is **2a + b < r** with a tenfolds, b other factors and transcendental rank r. Corollary 10 extends this to projective `K3^[m]`-type manifolds (in particular `K3^[2]`-type fourfolds with weight 1) and smooth Gushel–Mukai fourfolds and sixfolds whose associated double EPW sextic is smooth. The embedding conditions in Theorem 1 and the association hypotheses in Theorem 3 are essential to the scope. The general Hodge conjecture and the determinant cycle for all powers remain open here.
 
 ## What is machine checked
 
-**Partial formalization.** Lean 4 verifies 57 local theorems plus the imported Gauss–Legendre result in the [inventory](Audit.lean). The dependency audit found only standard Lean axioms. The proofs use no placeholders. The paper's geometric theorems are not formalized end to end.
+**Partial formalization (two complementary Lean suites).** Neither main theorem has an end-to-end Lean proof: the geometric moduli, contraction, deformation, global sheaf realization, Buskin isometry, motivic, invariant-theory and Markman inputs remain mathematical arguments in the paper.
+
+1. **Standalone `OG10/` companion (Lean 4.37.0-rc2):** verifies 57 local theorems plus the imported Gauss–Legendre result in the [inventory](Audit.lean), with only standard Lean axioms and no placeholders.
+2. **Scheme-level `EndToEnd/` suite (Lean 4.34.1):** verifies **424 local theorems and 9 imported declarations** ([report](EndToEnd/verification.txt), [guide](EndToEnd/README.md)), covering unconditional Lefschetz (1,1), geometric H² cycle composition, the single-period criterion, countable Baire specialization, order-3 two-chart glued Picard separation and K₀/Chern-character Mukai calculation, order-2 and order-5 chart/separability/orbit/two-form parity plus inverse-twist B-field cancellation, and the arithmetic/row-count checks for Corollary 2, the non-induced Fujiki comparisons and Corollary 10.
 
 | Module | Scope |
 |---|---|
@@ -44,7 +49,7 @@ python3 scripts_audit.py --log local-axioms.log
 python3 -B checks/replay.py
 ```
 
-The Python scripts use the standard library, Python 3.10 or later. They compare finite lattice, pencil and intersection calculations to the supplied transcripts. The build was tested with Lean 4.37.0-rc2 and mathlib revision `0c200c9b54fe785fbaeea52be8f47c60245788bc`. The upstream three-square proof emits deprecation warnings on this toolchain.
+The Python scripts use the standard library, Python 3.10 or later. They compare finite lattice, pencil, local Hasse-invariant, LLV graded Betti-trace, Fujiki and intersection calculations (including `checks/bounds_and_involutions.py`) to the supplied transcripts. The standalone `OG10/` build was tested with Lean 4.37.0-rc2 and mathlib revision `0c200c9b54fe785fbaeea52be8f47c60245788bc`. The upstream three-square proof emits deprecation warnings on this toolchain. The `EndToEnd/` build was tested separately on Lean 4.34.1 (see [EndToEnd/README.md](EndToEnd/README.md)).
 
 Build the paper with pdfLaTeX.
 

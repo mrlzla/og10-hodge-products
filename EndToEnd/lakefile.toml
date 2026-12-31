@@ -1,6 +1,6 @@
 name = "og10_pilot"
 version = "0.1.0"
-defaultTargets = ["OG10Bridge", "Witt", "Actions", "OAI.LinearAlgebra.CliffordAlgebra.KugaSatake"]
+defaultTargets = ["GluedOrbit", "FamilyCentral", "PencilSections", "OrbitSpread", "Specialization", "SurfaceCriterion", "TheoremOne", "OG10Bridge", "Witt", "Actions", "Transcendental", "OrthogonalInvariants", "Orientation", "OrbitTwo", "OrbitFive", "UnconditionalBounds", "OAI.LinearAlgebra.CliffordAlgebra.KugaSatake"]
 
 [leanOptions]
 autoImplicit = false
@@ -27,3 +27,213 @@ name = "Witt"
 
 [[lean_lib]]
 name = "Actions"
+
+[[lean_lib]]
+name = "Transcendental"
+
+[[lean_lib]]
+name = "OrthogonalInvariants"
+
+[[lean_lib]]
+name = "Orientation"
+
+[[lean_lib]]
+name = "Lefschetz"
+
+[[lean_lib]]
+name = "KernelBetti"
+
+[[lean_lib]]
+name = "Gysin"
+
+[[lean_lib]]
+name = "TraceChange"
+
+[[lean_lib]]
+name = "Geometric"
+
+[[lean_lib]]
+name = "Composition"
+
+[[lean_lib]]
+name = "TheoremOne"
+
+[[lean_lib]]
+name = "RationalFilter"
+
+[[lean_lib]]
+name = "ResolvedGraph"
+
+[[lean_lib]]
+name = "CycleOrthogonality"
+
+[[lean_lib]]
+name = "SegreKernel"
+
+[[lean_lib]]
+name = "RootSplitting"
+
+[[lean_lib]]
+name = "PeriodDetection"
+
+[[lean_lib]]
+name = "ProjectedPeriod"
+
+[[lean_lib]]
+name = "SurfacePeriods"
+
+[[lean_lib]]
+name = "SeedConstruction"
+
+[[lean_lib]]
+name = "Specialization"
+
+[[lean_lib]]
+name = "CompositePeriod"
+
+[[lean_lib]]
+name = "SurfaceCriterion"
+
+[[lean_lib]]
+name = "OrbitThree"
+
+[[lean_lib]]
+name = "OrbitAlgebra"
+
+[[lean_lib]]
+name = "OrbitDivisor"
+
+[[lean_lib]]
+name = "MukaiSupport"
+
+[[lean_lib]]
+name = "OrbitMukai"
+
+[[lean_lib]]
+name = "SurfaceGysin"
+
+[[lean_lib]]
+name = "SurfaceAction"
+
+[[lean_lib]]
+name = "PencilSections"
+
+[[lean_lib]]
+name = "MukaiBoundary"
+
+[[lean_lib]]
+name = "OrbitTrace"
+
+[[lean_lib]]
+name = "OrbitMultiplier"
+
+[[lean_lib]]
+name = "OrbitScaling"
+
+[[lean_lib]]
+name = "OrbitIsometry"
+
+[[lean_lib]]
+name = "NonzeroTest"
+
+[[lean_lib]]
+name = "OrbitTransport"
+
+[[lean_lib]]
+name = "MovingThree"
+
+[[lean_lib]]
+name = "PeriodQuadric"
+
+[[lean_lib]]
+name = "ChartTransfer"
+
+[[lean_lib]]
+name = "OrbitEvaluation"
+
+[[lean_lib]]
+name = "OrbitCentral"
+
+[[lean_lib]]
+name = "OrbitSpread"
+
+[[lean_lib]]
+name = "OrbitPicard"
+
+[[lean_lib]]
+name = "RelativeSheets"
+
+[[lean_lib]]
+name = "OrbitBaseChange"
+
+[[lean_lib]]
+name = "PicardEnds"
+
+[[lean_lib]]
+name = "OrbitIdeal"
+
+[[lean_lib]]
+name = "OrbitSeparation"
+
+[[lean_lib]]
+name = "OrbitFibers"
+
+[[lean_lib]]
+name = "OrbitOverlap"
+
+[[lean_lib]]
+name = "OrbitDevissage"
+
+[[lean_lib]]
+name = "OrbitKTheory"
+
+[[lean_lib]]
+name = "OrbitChern"
+
+[[lean_lib]]
+name = "QuasiUniversal"
+
+[[lean_lib]]
+name = "QuasiFiltration"
+
+[[lean_lib]]
+name = "PicardComparison"
+
+[[lean_lib]]
+name = "GraphPrime"
+
+[[lean_lib]]
+name = "MukaiCharacter"
+
+[[lean_lib]]
+name = "MukaiAction"
+
+[[lean_lib]]
+name = "MukaiSheaf"
+
+[[lean_lib]]
+name = "OrbitLeading"
+
+[[lean_lib]]
+name = "PicardIncrements"
+
+[[lean_lib]]
+name = "OrbitSixSteps"
+
+[[lean_lib]]
+name = "FamilyCentral"
+
+[[lean_lib]]
+name = "OverlapDescent"
+
+[[lean_lib]]
+name = "GluedOrbit"
+
+[[lean_lib]]
+name = "OrbitTwo"
+
+[[lean_lib]]
+name = "OrbitFive"
+
+[[lean_lib]]
+name = "UnconditionalBounds"

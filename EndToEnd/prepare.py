@@ -14,9 +14,8 @@ def install(src,out):
         raise FileNotFoundError(src)
     out.parent.mkdir(parents=True,exist_ok=True)
     shutil.copyfile(src,out)
-roots = [
-    "OAI.AlgebraicGeometry.ComplexMultiplication.Reference.CycleClassMap",
-    "OAI.LinearAlgebra.CliffordAlgebra.KugaSatake"]
+roots = sorted({mod for f in root.glob("*.lean")
+                for mod in closure.module_imports(f) if mod.startswith("OAI.")})
 seen=set()
 for target in roots:
     mods, missing, outside = closure.walk(target)
@@ -43,6 +42,8 @@ if actual!=expected:
     raise SystemExit("Local import graph or source hash differs from the checked snapshot")
 install(up/"lean"/closure.hc/"NOTICE",dest/"NOTICE")
 print("OpenAI source hashes verified.")
+from indexing import materialize
+materialize(dest)
 # Keep the Lean root layout identical to the validated standalone build.
 for item in ("OAI","OG10","ThreeSquaresLib","OG10.lean"):
     link=root/item

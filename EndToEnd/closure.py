@@ -30,14 +30,16 @@ targets = [
 deps={}
 def file_name(m):
     return root / (hc if m.startswith("HodgeConjecture.") else "") / (m.replace(".","/")+".lean")
+def module_imports(f):
+    txt=f.read_text()
+    # The headers in this checkout use one import per line.
+    return re.findall(r"(?m)^[ \t]*(?:(?:public|meta|private|all)\s+)*import\s+(?:all\s+)?((?:OAI|Lean|Mathlib|HodgeConjecture|Batteries|Std|Aesop|Qq|ProofWidgets|ImportGraph|ComparatorChallenges)(?:\.[^\s/-]+)?)",txt)
 def imports(m):
     if m not in deps:
         f=file_name(m)
         if not f.exists():
             return None
-        txt=f.read_text()
-        # The headers in this checkout use one import per line.
-        deps[m]=re.findall(r"(?m)^[ \t]*(?:(?:public|meta|private|all)\s+)*import\s+(?:all\s+)?((?:OAI|Lean|Mathlib|HodgeConjecture|Batteries|Std|Aesop|Qq|ProofWidgets|ImportGraph|ComparatorChallenges)(?:\.[^\s/-]+)?)",txt)
+        deps[m]=module_imports(f)
     return deps[m]
 def walk(m):
     stack=[m];seen=set();missing=set();external=set()

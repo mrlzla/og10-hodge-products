@@ -87,6 +87,7 @@ def VolumeImage {r n : ℕ} {W : Type*} [AddCommGroup W] [Module ℚ W]
   (∀ i j, i ≠ j → swap i j v = -v) ∧
   (∀ i j, row i = row j → ∀ w, map (swap i j w) = map w)
 
+omit [IsIntegral X.left] [Smooth X.hom] [Projective X] in
 theorem kill_volume {r n : ℕ} {W : Type*} [AddCommGroup W] [Module ℚ W]
     (map : W →ₗ[ℚ] H^(2*p)(X; ℚ)) (v : W)
     (row : Fin r → Fin n) (swap : Fin r → Fin r → W →ₗ[ℚ] W)
